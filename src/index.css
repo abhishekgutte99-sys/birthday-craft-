@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scaleY(1.08) scaleX(0.95) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.94) scaleX(1.04) rotate(-2deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scaleY(1.05) scaleX(0.97) rotate(1deg);
+    opacity: 1;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-16px) translateX(4px) scale(1.1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-32px) translateX(-3px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 1.4s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smoke-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar for dark Creator Studio */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flame,
+  .animate-smoke,
+  .animate-float-gentle {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
